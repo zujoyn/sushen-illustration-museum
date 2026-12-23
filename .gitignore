@@ -1,0 +1,16 @@
+# 仅提交网站运行所需的静态文件
+*
+!.gitignore
+!index.html
+!styles.css
+!app.js
+!vendor/
+!vendor/three.min.js
+!assets/
+!assets/works-data.js
+!assets/poster.webp
+!assets/showcase.mp4
+!assets/works/
+!assets/works/work_*.webp
+!scenes/
+!scenes/0*-*.webp

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#dce4df" />
+  <meta name="description" content="溯神话——可自由漫步的新中式三维数智插画美术馆。" />
+  <title>溯神话 · 三维数智插画美术馆</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2357664f'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='38' fill='%23f6f1e7' font-family='serif'%3E溯%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="world" aria-label="可自由漫步的溯神话三维美术馆"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div class="preloader" id="preloader">
+    <div class="loading-mark">溯</div>
+    <p>正在构筑美术馆</p>
+    <div class="loading-track"><span id="loadingBar"></span></div>
+    <small id="loadingText">准备光影与庭院…</small>
+  </div>
+
+  <header class="topbar">
+    <button class="brand" id="homeBtn" aria-label="回到美术馆入口">
+      <span class="brand-seal">溯</span>
+      <span><strong>溯神话</strong><small>三维数智插画美术馆</small></span>
+    </button>
+    <div class="location-pill"><i></i><span id="locationName">馆前庭院</span></div>
+    <nav>
+      <button id="aboutBtn">关于展览</button>
+      <button id="guideBtn">展览导览 <span>14</span></button>
+    </nav>
+  </header>
+
+  <div class="intro-card" id="introCard">
+    <p class="kicker">A WALK THROUGH DIGITAL MYTHS</p>
+    <h1>溯<span>神话</span></h1>
+    <p class="intro-sub">自深海秘境起笔，落于尘世神话。</p>
+    <p class="intro-desc">穿过月洞门，在竹影与天光之间，走近十四幅数智插画。</p>
+    <button id="enterBtn">开始漫步 <span>→</span></button>
+    <small>WASD 移动 · 拖动鼠标环视 · 点击画作品读</small>
+  </div>
+
+  <div class="crosshair" id="crosshair" aria-hidden="true"></div>
+  <div class="interaction-hint" id="interactionHint"><span class="key">E</span><b>走近作品，点击查看</b></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <div class="route-bar glass" aria-label="快速前往展区">
+    <button data-place="0" class="active"><span>01</span>馆前</button>
+    <button data-place="1"><span>02</span>瀚海秘境</button>
+    <button data-place="2"><span>03</span>曲廊</button>
+    <button data-place="3"><span>04</span>天井</button>
+    <button data-place="4"><span>05</span>尘世回响</button>
+    <i></i>
+    <button id="soundBtn" class="icon-button" aria-label="开启环境声">声</button>
+  </div>
+
+  <div class="controls-hint glass" id="controlsHint">
+    <span><b>W A S D</b> 行走</span><span><b>拖动</b> 环视</span><span><b>Shift</b> 疾行</span><span><b>点击</b> 看画</span>
+  </div>
+
+  <div class="touch-controls" id="touchControls">
+    <div class="joystick" id="joystick"><i id="joystickKnob"></i></div>
+    <div class="touch-look">拖动屏幕环视</div>
+  </div>
+
+  <div class="overlay" id="guideOverlay" aria-hidden="true">
+    <div class="guide-panel" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <header class="panel-header"><div><p class="kicker">EXHIBITION INDEX</p><h2 id="guideTitle">展览导览</h2></div><button class="close-button" data-close="guideOverlay" aria-label="关闭导览">×</button></header>
+      <div class="guide-filters"><button class="filter active" data-filter="all">全部 · 14</button><button class="filter" data-filter="卷一">卷一 · 瀚海秘境</button><button class="filter" data-filter="卷二">卷二 · 尘世回响</button></div>
+      <div class="guide-grid" id="guideGrid"></div>
+      <p class="guide-footnote">选择作品可查看大图与创作自述，也可使用画面下方的展区按钮前往展厅。</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="aboutOverlay" aria-hidden="true">
+    <div class="about-panel" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+      <button class="close-button" data-close="aboutOverlay" aria-label="关闭展览介绍">×</button>
+      <div class="about-poster"><img src="assets/poster.webp" alt="溯神话作品集海报" /></div>
+      <div class="about-copy">
+        <p class="kicker">ABOUT THE EXHIBITION</p><h2 id="aboutTitle">神话未竟，<br />余韵回响。</h2>
+        <p>十四幅作品，分为「瀚海秘境」与「尘世回响」两卷。从深海鲸落、生态之思，到丝路沉船、古典神话与文明星火，我们在智能生成与人工审美之间，寻找一种有温度的重新讲述。</p>
+        <dl class="about-meta"><div><dt>课程</dt><dd>数智插画创作</dd></div><div><dt>成员</dt><dd>朱娇阳 · 董润曦 · 周林锋 · 窦夏宜</dd></div><div><dt>作品</dt><dd>十四幅 · 两卷</dd></div><div><dt>形式</dt><dd>第一视角三维美术馆</dd></div></dl>
+        <p class="about-quote">“强大不一定是张扬、激烈的，<br />深沉的包容、温柔的共生，同样拥有震撼人心的重量。”</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay artwork-overlay" id="artworkOverlay" aria-hidden="true">
+    <div class="artwork-dialog" role="dialog" aria-modal="true" aria-labelledby="artworkTitle">
+      <button class="close-button artwork-close" data-close="artworkOverlay" aria-label="关闭作品详情">×</button>
+      <div class="artwork-stage"><div class="artwork-frame"><img id="artworkImage" src="" alt="" /></div><span class="artwork-view-hint">再次点击画面，立即显示解说</span></div>
+      <div class="artwork-caption" id="artworkCaption"><div class="caption-topline"><span id="artworkVolume"></span><span id="artworkIndex"></span></div><h2 id="artworkTitle"></h2><p id="artworkDesc"></p><button class="video-button" id="videoBtn" hidden><span class="play-icon">▶</span>播放《灯下绣影》动态演示 · 56″</button></div>
+      <div class="artwork-controls"><button class="round-button" id="artPrevBtn" aria-label="上一幅作品">←</button><span>方向键切换作品</span><button class="round-button" id="artNextBtn" aria-label="下一幅作品">→</button></div>
+    </div>
+  </div>
+
+  <div class="overlay video-overlay" id="videoOverlay" aria-hidden="true">
+    <div class="video-panel" role="dialog" aria-modal="true" aria-labelledby="videoTitle"><button class="close-button" data-close="videoOverlay" aria-label="关闭视频">×</button><div class="video-heading"><p class="kicker">MOTION STUDY</p><h2 id="videoTitle">灯下绣影</h2></div><video id="showcaseVideo" controls playsinline preload="metadata" poster="assets/video_poster.jpg"><source src="assets/showcase.mp4" type="video/mp4" />你的浏览器暂不支持视频播放。</video><p class="video-note">动态演示 · 00:56 · 建议开启声音</p></div>
+  </div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="assets/works-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
