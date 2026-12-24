@@ -1,6 +1,7 @@
 # 仅提交网站运行所需的静态文件
 *
 !.gitignore
+!SITE_SPEC.md
 !index.html
 !styles.css
 !app.js
